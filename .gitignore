@@ -1,0 +1,6 @@
+data/
+.~lock.*
+__pycache__/
+work/
+.nextflow/
+.nextflow.log*
