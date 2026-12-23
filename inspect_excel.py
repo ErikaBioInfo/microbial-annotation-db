@@ -1,6 +1,6 @@
 import pandas as pd
 
-excel_path = '40168_2024_1777_MOESM5_ESM.xlsx'
+excel_path = 'data/40168_2024_1777_MOESM5_ESM.xlsx'
 df = pd.read_excel(excel_path, sheet_name="Genome details")
 
 print(df.head())
