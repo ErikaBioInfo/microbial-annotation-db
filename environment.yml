@@ -1,0 +1,11 @@
+name: microbial-annotation
+channels:
+  - conda-forge
+  - bioconda
+  - defaults
+dependencies:
+  - ncbi-datasets-cli
+  - bakta
+  - bioconda::seqkit
+  - psycopg
+  - pyarrow
