@@ -1,3 +1,4 @@
+#!/usr/bin/env python3
 """Load a Bakta GFF3 file into the annotation database."""
 
 import argparse
@@ -134,7 +135,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--gff", required=True, help="Bakta GFF3 file")
     parser.add_argument("--accession", required=True, help="NCBI assembly accession")
-    parser.add_argument("--metadata", default="genomes.tsv",
+    parser.add_argument("--metadata", default="assets/genomes.tsv",
                         help="TSV with one row per genome")
     parser.add_argument("--dsn", default=DEFAULT_DSN,
                         help="PostgreSQL connection string")

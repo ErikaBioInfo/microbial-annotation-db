@@ -1,3 +1,4 @@
+#!/usr/bin/env python3
 """Export the annotation database to Parquet files, one per table or view."""
 
 import argparse

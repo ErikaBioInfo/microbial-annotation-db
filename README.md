@@ -18,5 +18,5 @@ table of [this article](https://pmc.ncbi.nlm.nih.gov/articles/PMC10960378).
 
 ## Download
 
-    datasets download genome accession --inputfile accessions.txt --include genome --filename samples_ncbi.zip
+    datasets download genome accession --inputfile assets/accessions.txt --include genome --filename samples_ncbi.zip
     unzip samples_ncbi.zip -d data
