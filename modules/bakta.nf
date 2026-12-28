@@ -23,4 +23,13 @@ process BAKTA {
         --threads ${task.cpus} \\
         ${fasta}
     """
+
+    // Used by `nextflow run -stub` and by nf-test, so the pipeline can be
+    // tested without the 4 GB database and without waiting for Bakta.
+    stub:
+    """
+    mkdir -p ${accession}
+    cp ${projectDir}/tests/data/mini.gff3 ${accession}/${accession}.gff3
+    echo 'stub summary for ${strain}' > ${accession}/${accession}.txt
+    """
 }

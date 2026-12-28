@@ -10,7 +10,8 @@ process QC {
 
     script:
     """
-    psql "${params.dsn}" -v ON_ERROR_STOP=1 -f ${checks} > qc_report.txt
+    psql "${params.dsn}" -v ON_ERROR_STOP=1 ${params.qc_thresholds} \\
+        -f ${checks} > qc_report.txt
 
     # The last number in the report is the total count of problems found.
     problems=\$(grep -A2 total_problems qc_report.txt | tail -1 | tr -d ' ')

@@ -15,4 +15,11 @@ process DOWNLOAD {
     unzip -q ${accession}.zip -d ${accession}_dir
     mv ${accession}_dir/ncbi_dataset/data/${accession}/*.fna ${accession}.fna
     """
+
+    // Used by `nextflow run -stub` and by nf-test, so the pipeline can be
+    // tested without reaching out to NCBI.
+    stub:
+    """
+    printf '>contig_1 stub sequence\\nATGCATGCATGCATGCATGC\\n' > ${accession}.fna
+    """
 }

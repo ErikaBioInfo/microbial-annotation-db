@@ -1,0 +1,29 @@
+nextflow_pipeline {
+
+    name "Test the whole pipeline"
+    script "main.nf"
+
+    test("runs end to end on two genomes") {
+        // -stub replaces DOWNLOAD and BAKTA with fakes, so this needs neither
+        // the internet nor the 4 GB Bakta database. The database steps are real.
+        options "-stub"
+
+        then {
+            assert workflow.success
+            // Nine tasks: DOWNLOAD, BAKTA and LOAD once per genome, plus
+            // INIT_DB, QC and EXPORT once each.
+            assert workflow.trace.succeeded().size() == 9
+
+            // The quality checks must have found no problems. If they had,
+            // QC would have stopped the run and EXPORT would never start.
+            def report = path("${outputDir}/qc_report.txt").text
+            assert report.contains('total_problems')
+            assert report.contains('(0 rows)')
+
+            // Every table was exported.
+            assert path("${outputDir}/parquet/genomes.parquet").exists()
+            assert path("${outputDir}/parquet/contigs.parquet").exists()
+            assert path("${outputDir}/parquet/features.parquet").exists()
+        }
+    }
+}

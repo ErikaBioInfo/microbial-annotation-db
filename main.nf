@@ -21,7 +21,7 @@ workflow {
 
     // Create the tables before loading. Everything after this is serial:
     // the processes share one database, so they must not overlap.
-    ready = INIT_DB(file(params.schema))
+    ready = INIT_DB(file(params.schema), file(params.metadata))
     loaded = LOAD(annotated.gff, ready)
 
     // collect() waits for every genome, so the checks see the whole database.

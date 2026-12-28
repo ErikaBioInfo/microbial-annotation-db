@@ -3,6 +3,7 @@ process INIT_DB {
     // This wipes the database, so it must not run in parallel with LOAD.
     input:
     path schema
+    path metadata
 
     output:
     path 'init.done'
@@ -10,6 +11,13 @@ process INIT_DB {
     script:
     """
     psql "${params.dsn}" -v ON_ERROR_STOP=1 -q -f ${schema}
+
+    # Record which genomes the metadata asks for, so the quality checks can
+    # tell a genome that failed to load from one that was never requested.
+    tail -n +2 ${metadata} | cut -f1 | \\
+        psql "${params.dsn}" -v ON_ERROR_STOP=1 -q \\
+            -c "COPY expected_genomes (accession) FROM STDIN"
+
     echo ok > init.done
     """
 }

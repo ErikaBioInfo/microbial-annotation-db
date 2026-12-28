@@ -1,6 +1,12 @@
 -- Schema for Bakta annotations of bacterial genomes.
 
-DROP TABLE IF EXISTS features, contigs, genomes;
+DROP TABLE IF EXISTS features, contigs, genomes, expected_genomes;
+
+-- The genomes the metadata file says should be loaded. load_gff.py fills this,
+-- so the quality checks can tell a missing genome from one that was never asked for.
+CREATE TABLE expected_genomes (
+    accession TEXT PRIMARY KEY
+);
 
 CREATE TABLE genomes (
     genome_id        SERIAL PRIMARY KEY,

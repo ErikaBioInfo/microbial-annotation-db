@@ -5,3 +5,5 @@ work/
 .nextflow.log*
 __pycache__/
 .~lock.*
+.nf-test/
+.nf-test.log

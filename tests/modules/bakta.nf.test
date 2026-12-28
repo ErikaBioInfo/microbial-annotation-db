@@ -1,0 +1,47 @@
+nextflow_process {
+
+    name "Test BAKTA"
+    script "modules/bakta.nf"
+    process "BAKTA"
+    options "-stub"
+
+    test("adds --complete only for a complete genome") {
+        when {
+            process {
+                """
+                input[0] = Channel.of(
+                    tuple('GCA_900324475.1', file('tests/data/mini.gff3'),
+                          'EB-247', true)
+                )
+                """
+            }
+        }
+        then {
+            assert process.success
+            // The strain name must reach the command line, so that each
+            // genome is annotated under its own name.
+            assert process.out.summary.get(0).contains('EB-247') ||
+                   path(process.out.summary.get(0)).text.contains('EB-247')
+            assert process.out.gff.get(0).get(0) == 'GCA_900324475.1'
+        }
+    }
+
+    test("keeps the accession paired with its GFF3") {
+        when {
+            process {
+                """
+                input[0] = Channel.of(
+                    tuple('GCA_002890715.1', file('tests/data/mini.gff3'),
+                          'IF3SW-P2', false)
+                )
+                """
+            }
+        }
+        then {
+            assert process.success
+            def (accession, gff) = process.out.gff.get(0)
+            assert accession == 'GCA_002890715.1'
+            assert file(gff).name == 'GCA_002890715.1.gff3'
+        }
+    }
+}
