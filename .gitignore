@@ -1,9 +1,7 @@
 data/
-.~lock.*
-__pycache__/
+results/
 work/
 .nextflow/
-.nextflow.log*work/
-.nextflow/
 .nextflow.log*
-results/
+__pycache__/
+.~lock.*
