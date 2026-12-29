@@ -58,16 +58,23 @@ jobs:
           activate-environment: microbial-annotation-ci
           auto-activate-base: false
 
-      - name: Install Nextflow and nf-test
-        shell: bash -el {0}
-        run: |
-          curl -fsSL https://get.nextflow.io | bash
-          curl -fsSL https://get.nf-test.com | bash
-          sudo mv nextflow nf-test /usr/local/bin/
+      # These actions download the release through the GitHub API with the job's
+      # token. The plain install scripts hit an unauthenticated rate limit and
+      # fail with HTTP 403 when run from a GitHub runner.
+      - uses: nf-core/setup-nextflow@v2
+        with:
+          version: '25.04.2'
+          install-java: false   # set up by actions/setup-java above
+
+      - uses: nf-core/setup-nf-test@v1
+        with:
+          version: '0.9.5'
 
       - name: Run nf-test
         shell: bash -el {0}
         env:
-          # The tests run with stubs, so Bakta and the internet are not needed.
+          # The service container above, not the developer's own database.
+          TEST_DSN: postgresql://postgres:postgres@localhost:5432/annotation_test
           NXF_ANSI_LOG: false
+        # The tests run with stubs, so Bakta and the internet are not needed.
         run: nf-test test --profile ci

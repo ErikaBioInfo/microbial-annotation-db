@@ -1,0 +1,22 @@
+##gff-version 3
+##feature-ontology https://github.com/The-Sequence-Ontology/SO-Ontologies/blob/v3.1/so.obo
+# organism Enterobacter bugandensis EB-247
+# Annotated with Bakta
+# Software: v1.12.2
+# Database: v6.0, light
+# DOI: 10.1099/mgen.0.000685
+# URL: github.com/oschwengers/bakta
+##sequence-region contig_1 1 4717613
+contig_1	Bakta	region	1	4717613	.	+	.	ID=contig_1;Name=contig_1;Is_circular=true
+contig_1	Pyrodigal	CDS	447	1841	.	+	0	ID=LGFMJH_00001;Name=Chromosomal replication initiator protein DnaA;locus_tag=LGFMJH_00001;product=Chromosomal replication initiator protein DnaA;Dbxref=SO:0001217,UniRef:UniRef50_A0A1C4E0M5;gene=dnaA
+contig_1	Infernal	ncRNA	948	1028	7.3e-19	-	.	ID=LGFMJH_00002;Name=antisense RNA of dnaA mRNA;locus_tag=LGFMJH_00002;gene=asdA;product=antisense RNA of dnaA mRNA;Dbxref=RFAM:RF02674,SO:0000644
+contig_1	Pyrodigal	CDS	48350	49000	.	+	0	ID=LGFMJH_00049;Name=HAD-superfamily hydrolase%2C subfamily IB;locus_tag=LGFMJH_00049;product=HAD-superfamily hydrolase%2C subfamily IB;Dbxref=SO:0001217,UniRef:UniRef50_B2VBE2
+contig_1	tRNAscan-SE	tRNA	82714	82808	.	-	.	ID=LGFMJH_00087;Name=tRNA-SeC(tca);locus_tag=LGFMJH_00087;product=tRNA-SeC(tca);Dbxref=SO:0005857;gene=trnU;anti_codon=tca;amino_acid=SeC
+contig_1	Infernal	rRNA	245500	247038	1.8e-47	+	.	ID=LGFMJH_00241;Name=16S ribosomal RNA;locus_tag=LGFMJH_00241;gene=rrs;product=16S ribosomal RNA;Dbxref=GO:0005840,GO:0003735,RFAM:RF00177,KEGG:K01977,SO:0001000
+contig_1	PILER-CR	CRISPR	1576325	1576566	.	?	.	ID=LGFMJHKOIH_236;Name=CRISPR array with 4 repeats of length 28%2C consensus sequence GTTCACTGCCGTACAGGCAGCTTAGAAA and spacer length 32;product=CRISPR array with 4 repeats of length 28%2C consensus sequence GTTCACTGCCGTACAGGCAGCTTAGAAA and spacer length 32
+contig_1	PILER-CR	crispr-repeat	1576325	1576352	.	?	.	ID=LGFMJHKOIH_236_repeat_1;Parent=LGFMJHKOIH_236
+contig_1	PILER-CR	crispr-spacer	1576353	1576384	.	?	.	ID=LGFMJHKOIH_236_spacer_1;Parent=LGFMJHKOIH_236;sequence=GCCGGAACAACACCCACGCGCGATCCACAGCC
+contig_1	BLAST+	oriC	4683414	4683787	.	?	.	ID=LGFMJHKOIH_4574;Name=origin of replication;product=origin of replication;inference=similar to DNA sequence
+##FASTA
+>contig_1
+ATGCATGCATGCATGCATGC

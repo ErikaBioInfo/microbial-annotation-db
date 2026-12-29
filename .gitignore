@@ -1,5 +1,7 @@
-data/
-results/
+# Leading slash: only the data folder at the root of the project, which holds
+# genomes and the Bakta database. Without it, tests/data/ would be ignored too.
+/data/
+/results/
 work/
 .nextflow/
 .nextflow.log*
