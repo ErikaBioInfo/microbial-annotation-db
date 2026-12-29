@@ -1,0 +1,73 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  pytest:
+    name: Python tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: conda-incubator/setup-miniconda@v3
+        with:
+          environment-file: tests/environment.yml
+          activate-environment: microbial-annotation-ci
+          auto-activate-base: false
+
+      - name: Run pytest
+        shell: bash -el {0}
+        run: pytest tests/ -v
+
+  pipeline:
+    name: Pipeline tests
+    runs-on: ubuntu-latest
+
+    # The pipeline needs a database. GitHub starts one next to the job and
+    # maps it to localhost:5432, the same address the pipeline uses locally.
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: annotation_test
+        ports:
+          - 5432:5432
+        # Do not start the tests until the database answers.
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - uses: conda-incubator/setup-miniconda@v3
+        with:
+          environment-file: tests/environment.yml
+          activate-environment: microbial-annotation-ci
+          auto-activate-base: false
+
+      - name: Install Nextflow and nf-test
+        shell: bash -el {0}
+        run: |
+          curl -fsSL https://get.nextflow.io | bash
+          curl -fsSL https://get.nf-test.com | bash
+          sudo mv nextflow nf-test /usr/local/bin/
+
+      - name: Run nf-test
+        shell: bash -el {0}
+        env:
+          # The tests run with stubs, so Bakta and the internet are not needed.
+          NXF_ANSI_LOG: false
+        run: nf-test test --profile ci

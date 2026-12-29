@@ -1,0 +1,14 @@
+# Slim environment for continuous integration. Bakta and ncbi-datasets-cli are
+# left out on purpose: the tests replace those steps with stubs, so installing
+# them would add gigabytes and minutes for nothing.
+name: microbial-annotation-ci
+channels:
+  - conda-forge
+  - bioconda
+  - defaults
+dependencies:
+  - python=3.13
+  - psycopg
+  - pyarrow
+  - postgresql
+  - pytest
