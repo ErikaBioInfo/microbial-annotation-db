@@ -1,7 +1,6 @@
 process BAKTA {
     tag "${accession}"
     publishDir "${params.outdir}/bakta", mode: 'copy'
-    cpus params.bakta_cpus
 
     input:
     tuple val(accession), path(fasta), val(strain), val(complete)
